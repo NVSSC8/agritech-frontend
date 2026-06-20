@@ -21,8 +21,9 @@
 </head>
 
 <body class="auth-body" data-page="register">
+
   <header class="topbar">
-    <a class="brand" href="../static.html">
+    <a class="brand" href="/">
       <span class="brand-mark">
         <i class="fa-solid fa-seedling"></i>
       </span>
@@ -33,12 +34,14 @@
     </a>
 
     <nav class="nav">
-      <a href="../static.html">
+      <a href="/">
         <i class="fa-solid fa-house"></i> Home
       </a>
+
       <a href="login.html">
         <i class="fa-solid fa-right-to-bracket"></i> Login
       </a>
+
       <a href="register.html" class="active">
         <i class="fa-solid fa-user-plus"></i> Register
       </a>
@@ -46,6 +49,7 @@
   </header>
 
   <main class="auth-shell container">
+
     <section class="auth-panel">
       <span class="pill">
         <i class="fa-solid fa-user-plus"></i>
@@ -60,54 +64,156 @@
       </p>
 
       <div class="auth-benefits">
-        <span><i class="fa-solid fa-circle-check"></i> Personalized crop choices</span>
-        <span><i class="fa-solid fa-circle-check"></i> Save recommendations</span>
-        <span><i class="fa-solid fa-circle-check"></i> Ready for Spring Boot APIs</span>
+        <span>
+          <i class="fa-solid fa-circle-check"></i>
+          Personalized crop choices
+        </span>
+
+        <span>
+          <i class="fa-solid fa-circle-check"></i>
+          Save recommendations
+        </span>
+
+        <span>
+          <i class="fa-solid fa-circle-check"></i>
+          Ready for Spring Boot APIs
+        </span>
       </div>
     </section>
 
-    <form class="form-card" onsubmit="event.preventDefault(); alert('Demo register UI only');">
+    <form class="form-card" id="registerForm">
+
       <h1>Create account</h1>
-      <p>Register to save your crops, cart and preferences.</p>
+
+      <p>
+        Register to save your crops, cart and preferences.
+      </p>
 
       <div class="form-grid">
-        <label>Full name</label>
+
+        <label>Full Name</label>
         <div class="input-wrap">
           <i class="fa-solid fa-user"></i>
-          <input type="text" placeholder="Your name" required />
+          <input
+            type="text"
+            id="fullname"
+            placeholder="Your name"
+            required
+          />
         </div>
 
-        <label>Email address</label>
+        <label>Email Address</label>
         <div class="input-wrap">
           <i class="fa-solid fa-envelope"></i>
-          <input type="email" placeholder="farmer@example.com" required />
+          <input
+            type="email"
+            id="email"
+            placeholder="farmer@example.com"
+            required
+          />
         </div>
 
         <label>Password</label>
         <div class="input-wrap">
           <i class="fa-solid fa-lock"></i>
-          <input type="password" placeholder="Create password" required />
+          <input
+            type="password"
+            id="password"
+            placeholder="Create password"
+            required
+          />
         </div>
 
-        <label>Confirm password</label>
+        <label>Confirm Password</label>
         <div class="input-wrap">
           <i class="fa-solid fa-shield-halved"></i>
-          <input type="password" placeholder="Repeat password" required />
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Repeat password"
+            required
+          />
         </div>
+
       </div>
 
       <div class="hero-actions">
+
         <button class="form-btn primary" type="submit">
           <i class="fa-solid fa-user-plus"></i>
-          Create account
+          Create Account
         </button>
 
-        <a class="form-btn secondary" href="../static.html">
+        <a class="form-btn secondary" href="/">
           <i class="fa-solid fa-arrow-left"></i>
-          Back home
+          Back Home
         </a>
+
       </div>
+
     </form>
+
   </main>
+
+  <script>
+
+    document.getElementById("registerForm")
+      .addEventListener("submit", async function (e) {
+
+      e.preventDefault();
+
+      const fullName =
+        document.getElementById("fullname").value;
+
+      const email =
+        document.getElementById("email").value;
+
+      const password =
+        document.getElementById("password").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      try {
+
+        const response = await fetch(
+          "http://13.71.2.44:8080/api/register",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              username: email,
+              password: password
+            })
+          }
+        );
+
+        const result = await response.text();
+
+        alert(result);
+
+        if (response.ok) {
+          window.location.href = "login.html";
+        }
+
+      } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to connect to backend");
+
+      }
+
+    });
+
+  </script>
+
 </body>
 </html>
